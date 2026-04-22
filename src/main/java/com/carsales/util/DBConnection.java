@@ -6,21 +6,28 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    public static void main(String[] args) {
+    private static final String url = "jdbc:mysql://localhost:3306/car_sales_db";
+    private static final String user = "root";
+    private static final String password = "password";
 
-        String url = "jdbc:mysql://localhost:3306/car_sales_db";
-        String user = "root";
-        String password = "password";
-
-        try {
+    public static Connection getConnection(){
+        Connection conn = null;
+        try{
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            Connection conn = DriverManager.getConnection(url, user, password);
-            System.out.println("Connected to Database");
-
-            conn.close();
-
-        } catch (Exception e) {
+            conn = DriverManager.getConnection(url, user, password);
+        }catch(ClassNotFoundException | SQLException e){
+            e.printStackTrace();
+        }
+        return conn;
+    }
+    public static void main(String[] args) {
+        try(Connection conn = getConnection()){
+            if(conn != null){
+                System.out.println("Database Connected");
+            }else{
+                System.out.println("Failed to Connect Database");
+            }
+        }catch(SQLException e){
             e.printStackTrace();
         }
     }
