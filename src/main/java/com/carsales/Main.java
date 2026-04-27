@@ -2,7 +2,10 @@ package com.carsales;
 
 import com.carsales.dao.CarDAO;
 import com.carsales.dao.CarDAOImpl;
+import com.carsales.dao.CustomerDAO;
+import com.carsales.dao.CustomerDAOImpl;
 import com.carsales.model.Car;
+import com.carsales.model.Customer;
 
 public class Main {
 
@@ -11,16 +14,20 @@ public class Main {
 
         Car car = new Car();
 
-        car.setBrand("Honda");
-        car.setModel("City");
-        car.setPrice(1200000);
-        car.setFuelType("Petrol/Diesel");
-        car.setStatus("AVAILABLE");
+        Customer cust = new Customer();
 
-        dao.addCar(car);
-        System.out.println("Car Added Successfully");
+        CustomerDAO cdao = new CustomerDAOImpl();
 
-        Car fetched = dao.getCarById(8);
-        System.out.println("Fetched Car : " + fetched.getBrand() + " " + fetched.getModel());
+
+//        dao.addCar(car);
+//        System.out.println("Car Added Successfully");
+
+
+        cdao.addCustomer(cust);
+        System.out.println("Customer added successfully");
+
+        for(Car obj : dao.getAllCars()) {
+            System.out.println(obj);
+        }
     }
 }

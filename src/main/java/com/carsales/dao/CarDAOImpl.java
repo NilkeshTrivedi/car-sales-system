@@ -80,4 +80,20 @@ public class CarDAOImpl implements CarDAO{
         }
         return list;
     }
+
+    @Override
+    public boolean deleteCar(int id) {
+        try(Connection conn = DBConnection.getConnection()){
+            String sql = "DELETE from car where id = ?";
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setInt(1, id);
+            int rowsAffected = ps.executeUpdate();
+
+            return rowsAffected > 0;
+        }catch(SQLException e){
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

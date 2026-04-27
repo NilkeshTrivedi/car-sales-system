@@ -67,13 +67,8 @@ public class Car {
 
     @Override
     public String toString() {
-        return "Car{" +
-                "id=" + id +
-                ", brand='" + brand + '\'' +
-                ", model='" + model + '\'' +
-                ", price=" + price +
-                ", fuelType='" + fuelType + '\'' +
-                ", status='" + status + '\'' +
-                '}';
+        return String.format("ID: %d | Brand: %s | Model: %s | Price: %.2f | Fuel: %s | Status: %s",
+                id, brand, model, price, fuelType, status);
     }
+
 }

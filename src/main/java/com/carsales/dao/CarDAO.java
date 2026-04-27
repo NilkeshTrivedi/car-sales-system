@@ -10,4 +10,6 @@ public interface CarDAO {
     Car getCarById(int id);
 
     List<Car> getAllCars();
+
+    boolean deleteCar(int id);
 }
